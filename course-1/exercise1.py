@@ -1,17 +1,19 @@
+# OpenAI models
 from langchain_openai import ChatOpenAI
 import os
 from dotenv import load_dotenv
+# Load the environment variables from the .env file
 load_dotenv()
 
+# Create a ChatOpenAI object
 llm = ChatOpenAI(model="gpt-4o-mini", api_key=os.getenv("OPENAI_API_KEY"))
 
-# Predict the words following the text in question
+# Prompt the model to predict the words following the text in question
 prompt = 'Three reasons for using LangChain for LLM application development.'
-#response = llm.invoke(prompt)
-#print(response.content)
+response = llm.invoke(prompt)
+print(response.content)
 
-## Hugging Face models
-
+# Hugging Face models
 from langchain_huggingface import HuggingFacePipeline
 
 # Define the LLM from the Hugging Face model ID
@@ -21,8 +23,9 @@ llm = HuggingFacePipeline.from_model_id(
     pipeline_kwargs={"max_new_tokens": 20}
 )
 
+# Prompt the model to predict the words following the text in question
 prompt = "Hugging Face is"
 
-# Invoke the model
+# Prompt the model to predict the words following the text in question
 response = llm.invoke(prompt)
 print(response)
